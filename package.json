@@ -1,0 +1,70 @@
+{
+  "name": "ai-coder",
+  "displayName": "AI Coder — Gemini Assistant",
+  "description": "Chat about code, explain selections, and suggest fixes using the Gemini API.",
+  "version": "1.0.0",
+  "publisher": "ai-coder",
+  "engines": { "vscode": "^1.80.0" },
+  "categories": ["Other"],
+  "activationEvents": [],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "aiCoder.openChat",
+        "title": "AI Coder: Open Chat"
+      },
+      {
+        "command": "aiCoder.explainCode",
+        "title": "AI Coder: Explain Selected Code"
+      },
+      {
+        "command": "aiCoder.fixCode",
+        "title": "AI Coder: Fix Selected Code"
+      },
+      {
+        "command": "aiCoder.setApiKey",
+        "title": "AI Coder: Set Gemini API Key"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "aiCoder",
+          "title": "AI Coder",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "aiCoder": [
+        {
+          "type": "webview",
+          "id": "aiCoder.chatView",
+          "name": "Chat"
+        }
+      ]
+    },
+    "menus": {
+      "editor/context": [
+        {
+          "command": "aiCoder.explainCode",
+          "when": "editorHasSelection",
+          "group": "aiCoder"
+        },
+        {
+          "command": "aiCoder.fixCode",
+          "when": "editorHasSelection",
+          "group": "aiCoder"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "aiCoder.openChat",
+        "key": "ctrl+shift+a",
+        "mac": "cmd+shift+a"
+      }
+    ]
+  }
+}

@@ -1,0 +1,5 @@
+/health-app/
+node_modules/
+*.vsix
+.env
+.env.*
